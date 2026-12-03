@@ -1,0 +1,15 @@
+{
+	"node": "n8n-nodes-reelsdk.reelSdkTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Development"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://reelsdk.com/integrations/n8n?utm_source=n8n&utm_medium=integration" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://reelsdk.com/docs/webhooks?utm_source=n8n&utm_medium=integration" }
+		]
+	},
+	"alias": ["video", "shorts", "webhook", "video finished", "render finished"]
+}

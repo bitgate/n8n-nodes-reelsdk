@@ -1,0 +1,27 @@
+{
+	"node": "n8n-nodes-reelsdk.reelSdk",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Development"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://reelsdk.com/integrations/n8n?utm_source=n8n&utm_medium=integration" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://reelsdk.com/docs?utm_source=n8n&utm_medium=integration" }
+		]
+	},
+	"alias": [
+		"video",
+		"shorts",
+		"reels",
+		"tiktok",
+		"youtube shorts",
+		"faceless video",
+		"slideshow",
+		"captions",
+		"subtitles",
+		"ffmpeg",
+		"text to video"
+	]
+}
