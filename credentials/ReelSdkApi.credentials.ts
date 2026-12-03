@@ -50,5 +50,14 @@ export class ReelSdkApi implements ICredentialType {
 			url: '/v1/me',
 			headers: { 'Reelsdk-Client': `reelsdk-n8n/${version}` },
 		},
+		rules: [
+			{
+				type: 'responseCode',
+				properties: {
+					value: 401,
+					message: 'ReelSDK rejected this API key. Copy a key from reelsdk.com/dashboard/keys.',
+				},
+			},
+		],
 	};
 }

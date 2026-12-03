@@ -86,7 +86,7 @@ Returns your balance, what's available to spend and the API key in use. Handy to
 
 ### Use ReelSDK as an AI Agent tool
 
-The ReelSDK node works as a tool for n8n's AI Agent. Connect it to the agent's tool input and let the model fill in the fields: "make a 30 second scary story short about the lighthouse keeper" becomes a finished video. On self-hosted n8n, community nodes need `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true` to be used as tools.
+The ReelSDK node works as a tool for n8n's AI Agent. Connect it to the agent's tool input and let the model fill in the fields: "make a 30 second scary story short about the lighthouse keeper" becomes a finished video.
 
 ## Trigger
 
@@ -107,8 +107,6 @@ ReelSDK needs to reach your n8n, so n8n must run on a public https address. n8n 
 **Captions for every upload.** Google Drive Trigger (file created in a folder) > Google Drive (download) > ReelSDK **Caption: Add** from the binary file > Google Drive (upload the captioned video).
 
 **Batch and collect.** Schedule Trigger > your data > ReelSDK **Short: Create** with Wait for Completion off. A second workflow with **ReelSDK Trigger** (Video Finished) posts each video the moment it's ready.
-
-The [examples](examples) folder has workflows you can import into n8n.
 
 ## Compatibility
 

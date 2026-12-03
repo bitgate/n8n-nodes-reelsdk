@@ -220,6 +220,10 @@ describe('Credential', () => {
 			baseURL: 'https://api.reelsdk.com',
 			url: '/v1/me',
 		});
+		expect(credential.test.rules).toContainEqual({
+			type: 'responseCode',
+			properties: expect.objectContaining({ value: 401 }),
+		});
 	});
 
 	it('hides the key and links to the dashboard', () => {

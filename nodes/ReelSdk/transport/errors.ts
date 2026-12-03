@@ -85,7 +85,7 @@ function fromApiError(node: INode, error: ReelSdkApiError, context: ErrorContext
 	if (job) {
 		return new NodeApiError(node, response, {
 			...base,
-			message: job.error?.message ?? error.message,
+			message: sentence(job.error?.message ?? error.message),
 			description: withRequestId(
 				`Job ${job.id} failed with ${job.error?.code ?? error.code}. Failed jobs are free.`,
 			),
@@ -96,7 +96,7 @@ function fromApiError(node: INode, error: ReelSdkApiError, context: ErrorContext
 		case 'INSUFFICIENT_CREDIT':
 			return new NodeApiError(node, response, {
 				...base,
-				message: error.message,
+				message: sentence(error.message),
 				description: `Top up in one click: ${stringOr(details.top_up_url, stringOr(details.billing_url, BILLING_URL))}`,
 				failure: { cause: 'quota-exhausted' },
 			});
@@ -123,7 +123,7 @@ function fromApiError(node: INode, error: ReelSdkApiError, context: ErrorContext
 		case 'UPLOAD_LIMIT_UNPAID':
 			return new NodeApiError(node, response, {
 				...base,
-				message: error.message,
+				message: sentence(error.message),
 				description: withRequestId(
 					error.retryAfterS === undefined
 						? 'ReelSDK is busy. Try again in a moment.'
@@ -137,28 +137,44 @@ function fromApiError(node: INode, error: ReelSdkApiError, context: ErrorContext
 		case 'INVALID_REQUEST':
 		case 'INVALID_JSON':
 		case 'UNSUPPORTED_LANGUAGE':
-		case 'UNSUPPORTED_FILE_TYPE':
+		case 'UNSUPPORTED_FILE_TYPE': {
+			const issues = issueSummary(error);
 			return new NodeApiError(node, response, {
 				...base,
-				message: error.message,
-				description: withRequestId(issueSummary(error) ?? 'Check the fields of this step.'),
+				message: sentence(error.message),
+				description: withRequestId(
+					issues && issues !== error.message ? issues : 'Check the fields of this step.',
+				),
 				failure: { cause: 'configuration-invalid' },
+			});
+		}
+		case 'NOT_FOUND':
+			return new NodeApiError(node, response, {
+				...base,
+				message: sentence(error.message),
+				description: withRequestId(
+					'Check the ID or link, and that it belongs to the ReelSDK account of this credential.',
+				),
 			});
 		default:
 			if (error.statusCode >= 500) {
 				return new NodeApiError(node, response, {
 					...base,
-					message: error.message,
+					message: sentence(error.message),
 					description: withRequestId('ReelSDK had a hiccup. Try again in a moment.'),
 					failure: { cause: 'temporarily-unavailable' },
 				});
 			}
 			return new NodeApiError(node, response, {
 				...base,
-				message: error.message,
+				message: sentence(error.message),
 				description: withRequestId(''),
 			});
 	}
+}
+
+function sentence(message: string): string {
+	return message.charAt(0).toUpperCase() + message.slice(1);
 }
 
 function stringOr(value: unknown, fallback: string): string {
