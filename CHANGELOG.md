@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Clearer description in n8n's node panel, which shows the trigger's description for the whole app
+
 ## 0.1.2
 
 - Package contact is integrations@reelsdk.com
