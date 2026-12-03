@@ -15,10 +15,7 @@ import { ReelSdkApiError, RequestCancelledError, toNodeError } from './errors';
 import type { ApiErrorBody } from './types';
 
 export type ReelSdkContext =
-	| IExecuteFunctions
-	| IHookFunctions
-	| ILoadOptionsFunctions
-	| IWebhookFunctions;
+	IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions | IWebhookFunctions;
 
 export interface ReelSdkRequest {
 	method: IHttpRequestMethods;
@@ -39,8 +36,7 @@ export interface ReelSdkResponse<T> {
 }
 
 export type ApiResult<T> =
-	| { ok: true; response: ReelSdkResponse<T> }
-	| { ok: false; error: ReelSdkApiError };
+	{ ok: true; response: ReelSdkResponse<T> } | { ok: false; error: ReelSdkApiError };
 
 const DEFAULT_TIMEOUT_MS = 60_000;
 const DEFAULT_RETRY_BUDGET_MS = 120_000;
