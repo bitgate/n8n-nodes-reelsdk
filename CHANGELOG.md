@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- The ReelSDK entry in n8n's node panel describes the whole app, not just the trigger
+
 ## 0.1.3
 
 - Clearer description in n8n's node panel, which shows the trigger's description for the whole app
