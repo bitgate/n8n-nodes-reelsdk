@@ -1,0 +1,10 @@
+# Changelog
+
+## 0.1.0
+
+First release.
+
+- ReelSDK node: Short Create, Slideshow Create, Caption Add, FFmpeg Run, Job Get and Get Many, File Upload and Download, Account Get
+- ReelSDK Trigger: Video Finished and Video Failed, filtered by job type and API key
+- Wait for completion with a max wait, Unique ID against double charges, outputs as binary data
+- Usable as an AI Agent tool

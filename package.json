@@ -1,0 +1,71 @@
+{
+	"name": "n8n-nodes-reelsdk",
+	"version": "0.1.0",
+	"description": "ReelSDK for n8n: make AI shorts, photo slideshows and captioned videos, and run FFmpeg in the cloud.",
+	"license": "MIT",
+	"homepage": "https://reelsdk.com/integrations/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"reelsdk",
+		"video",
+		"shorts",
+		"reels",
+		"tiktok",
+		"youtube-shorts",
+		"captions",
+		"subtitles",
+		"slideshow",
+		"ffmpeg",
+		"text-to-video",
+		"faceless-video"
+	],
+	"author": {
+		"name": "ReelSDK",
+		"email": "hello@reelsdk.com",
+		"url": "https://reelsdk.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/bitgate/n8n-nodes-reelsdk.git"
+	},
+	"bugs": {
+		"url": "https://github.com/bitgate/n8n-nodes-reelsdk/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "vitest run",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ReelSdkApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/ReelSdk/ReelSdk.node.js",
+			"dist/nodes/ReelSdkTrigger/ReelSdkTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2",
+		"vitest": "^3.2.7"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
