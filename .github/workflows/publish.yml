@@ -1,4 +1,4 @@
-# Publishes to npm with a provenance statement on every version tag (v1.2.3).
+# Publishes to npm through npm trusted publishing (OIDC) with a provenance statement on every version tag (v1.2.3).
 # Release: bump "version" in package.json and CHANGELOG.md, merge, then push the tag v<version>.
 
 name: Publish
@@ -25,7 +25,6 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Update npm
         run: npm install -g npm@latest
@@ -46,5 +45,3 @@ jobs:
 
       - name: Publish with provenance
         run: npm run release
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
