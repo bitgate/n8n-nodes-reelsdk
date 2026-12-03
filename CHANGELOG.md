@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Package contact is integrations@reelsdk.com
+
 ## 0.1.1
 
 - Releases publish from GitHub Actions through npm trusted publishing, with provenance

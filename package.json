@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-reelsdk",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "ReelSDK for n8n: make AI shorts, photo slideshows and captioned videos, and run FFmpeg in the cloud.",
 	"license": "MIT",
 	"homepage": "https://reelsdk.com/integrations/n8n",
@@ -22,7 +22,7 @@
 	],
 	"author": {
 		"name": "ReelSDK",
-		"email": "hello@reelsdk.com",
+		"email": "integrations@reelsdk.com",
 		"url": "https://reelsdk.com"
 	},
 	"repository": {
