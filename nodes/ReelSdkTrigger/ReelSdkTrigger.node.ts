@@ -46,7 +46,7 @@ export class ReelSdkTrigger implements INodeType {
 		subtitle:
 			'={{ $parameter["events"].includes("job.failed") ? "Video finished or failed" : "Video finished" }}',
 		description:
-			'Starts the workflow when a ReelSDK AI short, slideshow or captioned video is ready',
+			'Make AI shorts, slideshows and captioned videos, and start workflows when they are ready',
 		defaults: { name: 'ReelSDK Trigger' },
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
